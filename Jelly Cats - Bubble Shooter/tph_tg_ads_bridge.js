@@ -1,6 +1,6 @@
 (function () {
-    const REWARD_BLOCK_ID = "65455";
-    const INTERSTITIAL_BLOCK_ID = "int-65452";
+    const REWARD_BLOCK_ID = "65700";
+    const INTERSTITIAL_BLOCK_ID = "int-65701";
 
     let rewardController = null;
     let interstitialController = null;
