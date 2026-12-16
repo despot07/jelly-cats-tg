@@ -74,6 +74,7 @@ function ya_is_mouse_down() { return yaMouseDown; }
 function ya_pop_event() {
     return yaEvents.length > 0 ? yaEvents.shift() : "";
 }
+
 function ya_init() {
     function startSDK() {
         if (typeof YaGames === 'undefined') return;
@@ -109,9 +110,9 @@ function ya_init() {
                 }).then(function(purchases) {
                     if (purchases) {
                         purchases.forEach(function(p) {
-        if (p.productID === 'coins_100' || p.productID === 'coins_1000') {
-            yaPayments.consumePurchase(p.purchaseToken);
-            yaEvents.push("iap_ok:" + p.productID);
+                            if (p.productID === 'coins_100' || p.productID === 'coins_1000') {
+                                yaPayments.consumePurchase(p.purchaseToken);
+                                yaEvents.push("iap_ok:" + p.productID);
                             }
                         });
                     }
@@ -150,6 +151,7 @@ function ya_buy_product(productId) {
     });
     return 1;
 }
+
 function ya_load_leaderboard() {
     if (!ysdk || !ysdk.leaderboards) return 0;
     ysdk.leaderboards.getEntries('main', { quantityTop: 5, includeUser: true })
@@ -227,18 +229,5 @@ function ya_save_progress(score, coins, shopData) {
     if (yaPlayer) {
         yaPlayer.setData({ best_score: score, coins: coins, shop_data: shopData }, true).catch(function() {});
     }
-    return 1;
-}
-
-function ya_buy_product(productId) {
-    if (!yaPayments) {
-        console.warn("Payments SDK not ready");
-        return 0;
-    }
-    yaPayments.purchase({ id: productId }).then(function(purchase) {
-        yaEvents.push("iap_ok:" + productId);
-    }).catch(function(err) {
-        console.warn("Purchase canceled or failed:", err);
-    });
     return 1;
 }
